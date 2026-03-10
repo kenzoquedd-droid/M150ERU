@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>M150 · Minuman Energi</title>
+  <!-- Google Fonts Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(145deg, #625c5c 0%, #a8611a 100%);
+      min-height: 100vh;
+      color: #FFFFFF;
+      overflow-x: hidden;
+    }
+    
+    .container {
+      max-width: 1300px;
+      width: 100%;
+      padding: 2rem 2rem;
+      margin: 0 auto;
+    }
+
+    /* ANIMASI GLOBAL - MASUK DARI KIRI */
+    @keyframes slideInLeft {
+      0% {
+        opacity: 0;
+        transform: translateX(-100px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }
+
+    @keyframes glow {
+      0%, 100% { opacity: 1; text-shadow: 0 0 5px rgba(255,255,255,0.5); }
+      50% { opacity: 0.9; text-shadow: 0 0 15px rgba(255,255,255,0.8); }
+    }
+
+    /* Semua elemen utama mendapat animasi masuk dari kiri */
+    .navbar, .slide-beranda, .slide, .slide-4, .testimonial-section {
+      animation: slideInLeft 1s ease-out forwards;
+    }
+
+    /* Delay bertahap untuk elemen di dalam slide */
+    .navbar { animation-delay: 0.1s; }
+    .slide-beranda { animation-delay: 0.2s; }
+    .slide-2 { animation-delay: 0.3s; }
+    .slide-3 { animation-delay: 0.4s; }
+    .slide-4 { animation-delay: 0.5s; }
+    .testimonial-section { animation-delay: 0.6s; }
+
+    /* NAVIGATION */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 0 2.5rem 0;
+      flex-wrap: wrap;
+      gap: 1rem;
+      animation: slideInLeft 1s ease-out 0.1s forwards, float 3s ease-in-out 1s infinite;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .logo i {
+      font-size: 2.2rem;
+      color: #FFFFFF;
+      filter: drop-shadow(0 4px 8px rgba(255,107,0,0.5));
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .logo span {
+      font-weight: 700;
+      font-size: 1.8rem;
+      letter-spacing: 2px;
+      background: linear-gradient(135deg, #FFFFFF, #FFE5CC);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: glow 3s ease-in-out infinite;
+    }
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      font-weight: 600;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: #FFFFFF;
+      font-size: 1.1rem;
+      transition: 0.2s;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+    .nav-links a:hover {
+      border-bottom-color: #FFFFFF;
+      color: #FFE5CC;
+    }
+    .btn-order {
+      background: #FFFFFF;
+      color: #ffb300;
+      border: none;
+      padding: 12px 30px;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: 0.25s;
+      box-shadow: 0 10px 20px -8px rgba(0,0,0,0.2);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .btn-order:hover {
+      background: #FFE5CC;
+      transform: scale(1.02);
+      box-shadow: 0 16px 25px -8px rgba(255,107,0,0.5);
+    }
+
+    /* SLIDES CONTAINER */
+    .slides-container {
+      display: flex;
+      flex-direction: column;
+      gap: 6rem;
+      margin-top: 1rem;
+    }
+
+    /* SLIDE 1 - BERANDA DENGAN BACKGROUND GAMBAR M150 */
+    .slide-beranda {
+      width: 100%;
+      min-height: 600px;
+      border-radius: 40px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 2rem;
+      box-shadow: 0 30px 40px -20px rgba(0,0,0,0.3);
+      animation: slideInLeft 1s ease-out 0.2s forwards, float 4s ease-in-out 1.2s infinite;
+    }
+    .bg-image {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, rgba(185, 89, 41, 0.7) 0%, rgba(246, 255, 66, 0.5) 50%, rgba(255,229,204,0.3) 100%);
+      z-index: 1;
+    }
+    .beranda-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      max-width: 800px;
+    }
+    .beranda-content h1 {
+      font-size: 5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      text-shadow: 4px 4px 0 #FF6B00, 8px 8px 0 rgba(255,255,255,0.3);
+      margin-bottom: 1rem;
+      color: #FFFFFF;
+      letter-spacing: 4px;
+      animation: glow 3s ease-in-out infinite;
+    }
+    .beranda-content p {
+      font-size: 1.5rem;
+      margin-bottom: 2rem;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 4px rgba(255,107,0,0.5);
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .beranda-btn {
+      background: #FFFFFF;
+      color: #ff6200;
+      border: none;
+      padding: 16px 48px;
+      border-radius: 60px;
+      font-weight: 700;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 22px rgba(255,255,255,0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .beranda-btn:hover {
+      background: #FFE5CC;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 30px rgba(255,255,255,0.5);
+    }
+
+    /* SLIDE 2,3,4 - BACKGROUND ORANYE M150 */
+    .slide {
+      background: linear-gradient(145deg, #FF6B00, #FF8C00);
+      border-radius: 40px;
+      padding: 3rem;
+      box-shadow: 0 25px 40px -15px rgba(0,0,0,0.2);
+      animation: slideInLeft 1s ease-out forwards, float 4s ease-in-out 1s infinite;
+    }
+
+    /* Tata letak slide 2 dan 3 dengan arah berbeda */
+    .slide-2 {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 3rem;
+      align-items: center;
+    }
+    .slide-3 {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    /* LEFT/RIGHT COLUMNS */
+    .col-left, .col-right {
+      animation: slideInLeft 1s ease-out forwards, float 3.5s ease-in-out 1.5s infinite;
+    }
+    .col-left h2, .col-right h2 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      color: #FFFFFF;
+      margin-bottom: 1rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+    .subhead {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      margin-bottom: 1.5rem;
+      opacity: 0.9;
+      animation: pulse 3.5s ease-in-out infinite;
+    }
+    .flavor-tag {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 1.8rem;
+      flex-wrap: wrap;
+    }
+    .flavor-tag span {
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(5px);
+      padding: 6px 20px;
+      border-radius: 40px;
+      border: 1px solid rgba(255,255,255,0.3);
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: #FFFFFF;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .price-section {
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      margin-bottom: 1.8rem;
+      animation: float 3s ease-in-out infinite;
+    }
+    .price-big {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+    .price-big small {
+      font-size: 1.2rem;
+      font-weight: 400;
+      color: #FFFFFF;
+      opacity: 0.8;
+    }
+    .badge {
+      background: #FFFFFF;
+      border-radius: 30px;
+      padding: 8px 20px;
+      font-weight: 700;
+      color: #FF6B00;
+      font-size: 1rem;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+    .cta-group {
+      display: flex;
+      gap: 1.2rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin-bottom: 0.5rem;
+    }
+    .btn-primary {
+      background: #FFFFFF;
+      border: none;
+      color: #FF6B00;
+      padding: 14px 38px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 22px rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: pulse 2s ease-in-out infinite;
+    }
+    .btn-primary:hover {
+      background: #FFE5CC;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 20px 30px rgba(255,255,255,0.5);
+    }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid #FFFFFF;
+      color: #FFFFFF;
+      padding: 12px 26px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.1);
+      border-color: #FFE5CC;
+      transform: translateY(-3px) scale(1.01);
+      box-shadow: 0 10px 25px rgba(255,255,255,0.3);
+    }
+
+    /* Botol M150 3D */
+    .canvas-3d {
+      width: 100%;
+      height: auto;
+      max-width: 400px;
+      aspect-ratio: 1/1.5;
+      display: block;
+      background: transparent;
+      cursor: grab;
+      margin: 0 auto;
+      animation: float 3s ease-in-out infinite;
+    }
+    .canvas-3d:active { cursor: grabbing; }
+    .rotate-hint {
+      text-align: center;
+      margin-top: 1rem;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(4px);
+      padding: 6px 16px;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      color: #FFFFFF;
+      border: 1px solid rgba(255,255,255,0.3);
+      display: inline-block;
+      animation: pulse 2.8s ease-in-out infinite;
+    }
+
+    /* SLIDE 4 - KARUSEL GAMBAR M150 */
+    .slide-4 {
+      background: linear-gradient(145deg, #FF6B00, #FF8C00);
+      border-radius: 40px;
+      padding: 3rem 2rem;
+      text-align: center;
+      animation: slideInLeft 1s ease-out 0.5s forwards, float 4s ease-in-out 1.5s infinite;
+    }
+    .slide-4 h2 {
+      font-size: 2.8rem;
+      font-weight: 700;
+      color: #FFFFFF;
+      margin-bottom: 0.5rem;
+      animation: glow 3s ease-in-out infinite;
+    }
+    .slide-4 p {
+      color: #FFFFFF;
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      opacity: 0.9;
+      animation: pulse 3.2s ease-in-out infinite;
+    }
+    .swiper {
+      width: 100%;
+      height: 280px;
+      padding: 20px 0;
+    }
+    .swiper-wrapper {
+      transition-timing-function: linear !important;
+    }
+    .swiper-slide {
+      width: auto;
+      height: 240px;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: float 3.5s ease-in-out infinite;
+    }
+    .slide-img {
+      height: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px -10px rgba(0,0,0,0.3);
+    }
+    .slide-img img {
+      height: 100%;
+      width: auto;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* testimonial */
+    .testimonial-section {
+      margin-top: 4rem;
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 0;
+      border-top: 1px solid rgba(255,255,255,0.2);
+      animation: slideInLeft 1s ease-out 0.6s forwards, float 4.5s ease-in-out 2s infinite;
+    }
+    .testi-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      animation: pulse 3s ease-in-out infinite;
+    }
+    .testi-item i { font-size: 2rem; color: #FFFFFF; }
+    .testi-text p { font-weight: 600; color: #FFFFFF; }
+    .testi-text small { color: #FFFFFF; opacity: 0.8; }
+
+    @media (max-width: 950px) {
+      .slide-2, .slide-3 { grid-template-columns: 1fr; text-align: center; }
+      .beranda-content h1 { font-size: 3.5rem; }
+      .col-left, .col-right { text-align: center; }
+      .price-section, .flavor-tag, .cta-group { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Navbar -->
+    <nav class="navbar">
+      <div class="logo">
+        <i class="fas fa-bolt"></i>
+        <span>M150</span>
+      </div>
+      <div class="nav-links">
+        <a href="#">Beranda</a>
+        <a href="#">Produk</a>
+        <a href="#">Kesegaran</a>
+        <a href="#">Kontak</a>
+      </div>
+      <button class="btn-order"><i class="fas fa-cart-plus"></i> Pesan Sekarang</button>
+    </nav>
+
+    <div class="slides-container">
+      <!-- SLIDE 1: BERANDA DENGAN BACKGROUND GAMBAR M150 -->
+      <div class="slide-beranda">
+        <!-- Gambar minuman energi M150 -->
+        <img src="m150.jpg" alt="M150 Energy Drink Background" class="bg-image">
+        <div class="overlay"></div>
+        <div class="beranda-content">
+          <h1>M150</h1>
+          <p>Minuman Energi • Siap Aktif • Siap Juara</p>
+          <button class="beranda-btn"><i class="fas fa-bolt"></i> Rasakan Energinya</button>
+        </div>
+      </div>
+
+      <!-- SLIDE 2: BOTOL M150 150ML (tata letak baru) -->
+      <div class="slide slide-2">
+        <div class="col-left" style="text-align: center;">
+          <canvas id="m150Canvas1" class="canvas-3d" width="500" height="750"></canvas>
+          <div class="rotate-hint"><i class="fas fa-mouse-pointer"></i> putar botol 3D</div>
+        </div>
+        <div class="col-right">
+          <h2>M150 <span style="color: #FFFFFF;">Botol 150ml</span></h2>
+          <p class="subhead">Ukuran praktis untuk energi instan. Cocok untuk aktivitas harian.</p>
+          <div class="flavor-tag">
+            <span><i class="fas fa-bolt"></i> High Energy</span>
+            <span><i class="fas fa-flask"></i> Taurine + B12</span>
+            <span><i class="fas fa-clock"></i> Instant Energy</span>
+          </div>
+          <div class="price-section">
+            <div class="price-big">Rp 7.500 <small>/botol</small></div>
+            <div class="badge"><i class="fas fa-tag"></i> Beli 3 gratis 1</div>
+          </div>
+          <div class="cta-group">
+            <button class="btn-primary"><i class="fas fa-shopping-bag"></i> Beli Sekarang</button>
+            <button class="btn-outline"><i class="fas fa-heart"></i> Favorit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SLIDE 3: BOTOL M150 250ML (tata letak baru) -->
+      <div class="slide slide-3">
+        <div class="col-left">
+          <h2>M150 <span style="color: #FFFFFF;">Botol 250ml</span></h2>
+          <p class="subhead">Ukuran lebih besar untuk energi tahan lama. Ideal untuk olahraga.</p>
+          <div class="flavor-tag">
+            <span><i class="fas fa-dumbbell"></i> Sport Edition</span>
+            <span><i class="fas fa-leaf"></i> Natural Caffeine</span>
+            <span><i class="fas fa-star"></i> Best Seller</span>
+          </div>
+          <div class="price-section">
+            <div class="price-big">Rp 12.000 <small>/botol</small></div>
+            <div class="badge"><i class="fas fa-gift"></i> +Free Tumblr</div>
+          </div>
+          <div class="cta-group">
+            <button class="btn-primary"><i class="fas fa-cart-plus"></i> Pesan Sekarang</button>
+            <button class="btn-outline"><i class="fas fa-info-circle"></i> Detail</button>
+          </div>
+        </div>
+        <div class="col-right" style="text-align: center;">
+          <canvas id="m150Canvas2" class="canvas-3d" width="500" height="750"></canvas>
+          <div class="rotate-hint"><i class="fas fa-mouse-pointer"></i> putar botol 3D</div>
+        </div>
+      </div>
+
+      <!-- SLIDE 4: KARUSEL GAMBAR M150 -->
+      <div class="slide-4">
+        <h2>📸 Koleksi M150</h2>
+        <p>Berbagai varian dan momen penuh energi</p>
+        
+        <div class="swiper mySwiper">
+          <div class="swiper-wrapper">
+            <!-- Gambar M150 dari Unsplash (minuman energi/oranye) -->
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 energy drink"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 bottle"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 orange"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 can"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 sport"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 energy"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 glass"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 retro"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 summer"></div></div>
+            <div class="swiper-slide"><div class="slide-img"><img src="m1501.jpg" alt="M150 limited"></div></div>
+          </div>
+        </div>
+        <p style="margin-top: 1.5rem; color: #FFFFFF;"><i class="fas fa-arrow-right"></i> Bergulir otomatis ke kanan</p>
+      </div>
+    </div>
+
+    <!-- Testimonial -->
+    <div class="testimonial-section">
+      <div class="testi-item">
+        <i class="fas fa-bolt"></i>
+        <div class="testi-text"><p>+8 juta botol terjual</p><small>bulan ini</small></div>
+      </div>
+      <div class="testi-item">
+        <i class="fas fa-star"></i>
+        <div class="testi-text"><p>4.8 ★ (95rb ulasan)</p><small>kepuasan pelanggan</small></div>
+      </div>
+      <div class="testi-item">
+        <i class="fas fa-truck"></i>
+        <div class="testi-text"><p>Pengiriman cepat</p><small>1-2 jam sampai</small></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Three.js import -->
+  <script type="importmap">
+    { "imports": { "three": "https://unpkg.com/three@0.128.0/build/three.module.js" } }
+  </script>
+
+  <!-- Swiper JS -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  
+  <script>
+    // Inisialisasi Swiper
+    const swiper = new Swiper('.mySwiper', {
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      loop: true,
+      speed: 4000,
+      autoplay: {
+        delay: 0,
+        disableOnInteraction: false,
+        pauseOnMouseEnter: true,
+      },
+      freeMode: true,
+      freeModeMomentum: false,
+      loopAdditionalSlides: 5,
+      allowTouchMove: true,
+    });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'https://unpkg.com/three@0.128.0/examples/jsm/controls/OrbitControls.js';
+
+    // Fungsi untuk membuat botol M150 3D
+    function createM150Bottle(canvasId, isLarge = false) {
+      const canvas = document.getElementById(canvasId);
+      if (!canvas) return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true });
+      const width = canvas.clientWidth;
+      const height = canvas.clientHeight;
+      renderer.setSize(width, height, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+      renderer.setClearColor(0x000000, 0);
+
+      const scene = new THREE.Scene();
+      scene.background = null;
+
+      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
+      camera.position.set(3, 2, 4.5);
+      camera.lookAt(0, 1.2, 0);
+
+      const controls = new OrbitControls(camera, canvas);
+      controls.enableDamping = true;
+      controls.dampingFactor = 0.05;
+      controls.autoRotate = true;
+      controls.autoRotateSpeed = 1.5;
+      controls.enableZoom = false;
+      controls.enablePan = false;
+      controls.maxPolarAngle = Math.PI / 2;
+      controls.target.set(0, 1.2, 0);
+
+      // Lighting
+      const ambientLight = new THREE.AmbientLight(0x404040);
+      scene.add(ambientLight);
+      const keyLight = new THREE.DirectionalLight(0xffffff, 1.5);
+      keyLight.position.set(2, 3, 4);
+      scene.add(keyLight);
+      const fillLight = new THREE.DirectionalLight(0xffccaa, 1.0);
+      fillLight.position.set(-3, 2, 3);
+      scene.add(fillLight);
+      const backLight = new THREE.PointLight(0xffaa66, 0.8);
+      backLight.position.set(0, 2, -4);
+      scene.add(backLight);
+
+      // Material
+      const orangeMaterial = new THREE.MeshStandardMaterial({
+        color: 0xFF6B00,
+        emissive: 0x442200,
+        roughness: 0.3,
+        metalness: 0.1,
+        transparent: true,
+        opacity: 0.9
+      });
+      
+      const capMaterial = new THREE.MeshStandardMaterial({
+        color: 0xFF8C00,
+        roughness: 0.4,
+        metalness: 0.1
+      });
+      
+      const labelMaterial = new THREE.MeshStandardMaterial({
+        color: 0xFFFFFF,
+        emissive: 0x442200,
+        roughness: 0.3
+      });
+
+      const bottleGroup = new THREE.Group();
+
+      // Ukuran botol
+      const heightFactor = isLarge ? 1.3 : 1.0;
+      const bottleHeight = 2.4 * heightFactor;
+      const neckHeight = 0.6 * heightFactor;
+
+      // Badan botol
+      const bodyMain = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.75, 0.8, bottleHeight, 32),
+        orangeMaterial
+      );
+      bodyMain.position.y = bottleHeight/2;
+      bottleGroup.add(bodyMain);
+
+      // Leher botol
+      const neck = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.45, 0.7, neckHeight, 32),
+        orangeMaterial
+      );
+      neck.position.y = bottleHeight + neckHeight/2;
+      bottleGroup.add(neck);
+
+      // Tutup botol
+      const cap = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.55, 0.55, 0.25, 32),
+        capMaterial
+      );
+      cap.position.y = bottleHeight + neckHeight + 0.15;
+      bottleGroup.add(cap);
+
+      // Label M150
+      const labelCanvas = document.createElement('canvas');
+      labelCanvas.width = 512;
+      labelCanvas.height = 256;
+      const lCtx = labelCanvas.getContext('2d');
+      
+      lCtx.fillStyle = '#FF6B00';
+      lCtx.fillRect(0, 0, 512, 256);
+      
+      lCtx.font = 'bold 80px "Inter", sans-serif';
+      lCtx.fillStyle = '#FFFFFF';
+      lCtx.textAlign = 'center';
+      lCtx.fillText('M150', 256, 140);
+      
+      lCtx.font = '40px "Inter"';
+      lCtx.fillStyle = '#FFFFFF';
+      lCtx.fillText('Energy Drink', 256, 200);
+      
+      const labelTexture = new THREE.CanvasTexture(labelCanvas);
+      const labelMat = new THREE.MeshStandardMaterial({ map: labelTexture });
+      
+      const label = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.76, 0.76, 0.8, 32),
+        labelMat
+      );
+      label.position.y = bottleHeight * 0.6;
+      bottleGroup.add(label);
+
+      // Gelembung energi
+      for (let i = 0; i < 5; i++) {
+        const bubble = new THREE.Mesh(
+          new THREE.SphereGeometry(0.05 + Math.random() * 0.08, 6),
+          new THREE.MeshStandardMaterial({ color: 0xFFAA00, emissive: 0x442200, transparent: true, opacity: 0.4 })
+        );
+        bubble.position.set(
+          (Math.random() - 0.5) * 0.8,
+          Math.random() * bottleHeight,
+          0.6
+        );
+        bottleGroup.add(bubble);
+      }
+
+      scene.add(bottleGroup);
+
+      function animate() {
+        requestAnimationFrame(animate);
+        controls.update();
+        renderer.render(scene, camera);
+      }
+      animate();
+
+      window.addEventListener('resize', () => {
+        const w = canvas.clientWidth, h = canvas.clientHeight;
+        renderer.setSize(w, h, false);
+        camera.aspect = w / h;
+        camera.updateProjectionMatrix();
+      });
+    }
+
+    // Inisialisasi canvas
+    createM150Bottle('m150Canvas1', false); // 150ml
+    createM150Bottle('m150Canvas2', true);  // 250ml
+  </script>
+</body>
+</html>
